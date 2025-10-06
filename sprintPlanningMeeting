@@ -1,0 +1,104 @@
+Project : DormDash - A Campus Marketplace
+
+ 
+
+Description
+
+It is a web-based platform designed exclusively for university students to buy, sell, and exchange goods such as textbooks, furniture, and electronics in a safe and trusted environment. Universities can register themselves as a market within the application and then students can select their university during the sign up which makes it exclusive to their university which further simplifies the buying and selling process within the campus without transportation issues or more.
+
+
+
+Features
+
+User Authentication & Roles
+Secure login/signup
+Role-based access (Buyer, Seller, Admin)
+Item Listings
+Sellers can post items with title, description, price, condition, and photo upload
+Listings dynamically generated and stored in a database
+Search & Filters
+Buyers can search by keyword (e.g., “laptop,” “textbook”)
+Filters for category, price range, or condition
+Dynamic Product Pages
+Each item has its own page with details and seller contact info
+Live updates when a seller edits their listing
+Messaging / Contact System
+Buyers can send a message or request to the seller
+Simple built-in messaging or email notifications
+Admin Dashboard
+Approve/reject listings
+Suspend or remove accounts
+View platform activity (e.g., number of listings, flagged posts)
+Responsive Design
+Works on both desktop and mobile browsers
+ 
+
+User roles
+
+Buyers and Sellers : Students can either be buyers or sellers or both depending on their situation.
+Admin : University can moderate the access given to students and verification of accounts which keeps this application more trustable.
+ 
+
+Dynamic pages
+
+Homepage/ Feed: personalized results by recent searches, watchlist, campus category trends.
+Search & Filters: dynamic query with price range, condition, category, distance.
+Listings: photo gallery, seller profile rating, “Make Offer” (suggested ranges), “Message Seller,” and availability status that updates instantly.
+Offers & Messaging: threaded chat per listing with offer states (Sent/Counter/Accepted/Declined); listing status auto-updates on acceptance.
+Seller Dashboard: insights (views/saves), quick price adjustments, and fraud/flag notifications.
+Moderation Panel: flagged listings queue, keyword violations, user trust scores, and action history.
+ 
+
+Feasibility
+
+Technical: 
+Feasible with React, Node.js, Supabase/Firebase
+Student number verification ensures security and trust.
+Operational: 
+Easy adoption since it centralizes fragmented student exchanges; scalable across university residences with admin moderation for long term sustainability.
+Time constraints: 
+Complete in 4 months
+ 
+
+Hosting
+
+We will host the platform using services like Vercel, Heroku, or Render.
+
+ 
+
+Rationale
+
+The above criteria is met.
+Business Needs
+Currently, students rely on fragmented channels (Facebook groups, WhatsApp, posters
+
+on notice boards) to exchange goods. This is inefficient, often unmoderated, and hard to
+
+search. Our project addresses this by providing a centralized, safe, and easy-to-use
+
+marketplace that streamlines buying and selling on campus.
+
+Stakeholders
+Primary Users (Students): Gain access to an affordable, reliable way to exchange
+
+goods.
+
+Sellers: Easily list items and reach the campus community without relying on external
+
+platforms.
+
+University/Residence Admins: Benefit from reduced clutter in hallways and fewer
+
+unregulated postings.
+
+Our Development Team: Gains practical experience building and deploying a real-world
+
+web platform.
+
+Project Vision
+Our vision is to create a student-first marketplace that:
+
+Saves students money on essentials like textbooks.
+Encourages sustainability through re-use and recycling.
+Builds community trust with role-based moderation and verified users.
+Serves as a portfolio-worthy project showcasing our team’s skills in web development, databases, authentication, deployment, and UI/UX design.
