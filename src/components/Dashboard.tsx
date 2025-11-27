@@ -1,8 +1,10 @@
-import { Star, TrendingUp, Package, DollarSign } from 'lucide-react';
+import { Star, TrendingUp, Package, DollarSign } from 'lucide-react'; //npm install lucide-react
+
 import { Card } from '../ui/card';
 import { Badge } from '../ui/badge';
-import { Button } from './ui/button';
-import { ImageWithFallback } from './imgError/ImageWithFallback';
+import { Button } from '../ui/button';
+import { ImageWithFallback } from "../imgError/ImageWithFallback";
+
 
 interface DashboardProps {
   onNavigate: (page: string) => void;
