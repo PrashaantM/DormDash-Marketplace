@@ -1,7 +1,8 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot"; //npm install @radix-ui/react-slot class-variance-authority
 
-import { cva } from "class-variance-authority"; //npm install @radix-ui/react-slot@1.1.2 class-variance-authority@0.7.1
+import { cva, type VariantProps } from "class-variance-authority"; //npm install @radix-ui/react-slot@1.1.2 class-variance-authority@0.7.1
+//npm install class-variance-authority
 
 
 import { cn } from "./utils";
