@@ -2,7 +2,7 @@ import { Star, TrendingUp, Package, DollarSign } from 'lucide-react';
 import { Card } from '../ui/card';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
-import { ImageWithFallback } from "../imgError/ImageWithFallback";
+import { ImageWithFallback } from '../imgError/ImageWithFallback';
 
 // Import the Page type from App.tsx
 import type { Page } from '../App';
