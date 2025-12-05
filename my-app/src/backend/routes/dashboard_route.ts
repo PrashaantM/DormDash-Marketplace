@@ -4,7 +4,7 @@ import { transactions } from "../db";
 const router = express.Router();
 
 // GET /api/dashboard/transactions
-router.get("/transactions", (req, res) => {
+router.get("/transactions", (_req, res) => {
   res.json({
     success: true,
     data: transactions,
@@ -12,7 +12,7 @@ router.get("/transactions", (req, res) => {
 });
 
 // GET /api/dashboard/stats
-router.get("/stats", (req, res) => {
+router.get("/stats", (_req, res) => {
   const bought = transactions.filter(t => t.type === "bought").length;
   const sold = transactions.filter(t => t.type === "sold").length;
   const rating = 4.8; // static for now — can be dynamic later
