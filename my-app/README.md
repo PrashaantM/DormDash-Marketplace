@@ -1,73 +1,60 @@
-# React + TypeScript + Vite
+# L03_DormDashers
+**Team Name - DormDashers**
+**Team Members - Saksham Joshi, Prashaant Mudgala, Khushi Lakshmi Kishan**
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Project Overview**
+- Build a campus-exclusive web application “DormDash” that works upon student
+authentication and has item listings, search/filters, messaging, and admin
+moderation features.
+- Completion of all core modules such as authentication, listings, search,
+messaging, admin dashboard and passing integration tests to confirm functionality.
+- The platform design and moderation features will be validated and approved by a
+university administrator for safety and authentication.
+- Using an agile development approach with React, Node.js, and Firebase/Supabase,
+the MVP will be fully deliverable with the team’s existing skill set.
+- Deliver and deploy a fully functional web application within 4 months (end of project
+timeline).
 
-Currently, two official plugins are available:
+**Scope**
+At the end of this project, the customer can expect a fully functional, web-based campus
+marketplace application (DormDash) that allows verified students to buy, sell, and
+exchange items securely within their university community. It will be authenticated by
+registering with student ID and monitored by university administrators.
+What is IN scope:
+- Development: Web application built with MERN stack.
+- User Roles: Implementation of secure authentication and role-based access for
+buyers, sellers, and administrators.
+- Core Features: Item listings, search and filter functionality, product detail pages,
+oWers, and a basic messaging/contact system.
+- Admin Moderation: Interfaces for listing approval/rejection, flagged content review,
+and account suspension/removal.
+- Testing: Unit and integration testing for major modules to validate functionality and
+reliability.
+- Deployment: Hosting on Vercel, Heroku, or Render for classroom demonstration.
+What is OUT of scope:
+- Payment systems: No integration with online payment gateways.
+- Delivery logistics: No built-in delivery, shipping, or pickup scheduling features.
+- Cross-university marketplace: Limited to a single university instance; no federation
+across multiple campuses.
+- Advanced enhancements: Features such as AI-driven recommendations, push
+notifications, or blockchain-based verification.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**Major Deliverables:**
+- DormDash Platform: Fully functional, deployed web app.
+- Admin Dashboard: Tools for listing approval, flagged content review, and account
+management.
+- Seller Dashboard: Seller-focused insights, price adjustments, and fraud/flag
+notifications.
+- Search & Filters Module: Keyword and category filtering with dynamic query
+capability.
+- Messaging System: Secure buyer-seller communication integrated with listing
+status updates.
+- Project Documentation: User guide, developer technical documentation, and admin
+training material.
 
-## React Compiler
+**Tech Stack:**
+React, Node.js, Supabase/Firebase
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+**Gantt Chart Image:**
+![P3_DormDash](https://github.ubc.ca/COSC-O-305-101-O2025W1/L03_DormDashers/assets/4434/16df4cfb-2e9a-4b21-9f26-dd360a8c5f94)
+Link to Gantt Chart - https://app.smartsheet.com/sheets/M2rGj7wwcv9ppxQhRp9FqCCgcJpmHGF7R6pHXG81
