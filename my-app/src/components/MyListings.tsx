@@ -1,70 +1,43 @@
-import { useState } from 'react';
-import { Plus, Eye, Edit, Trash2 } from 'lucide-react';
-import { Card } from '../ui/card';
-import { Button } from '../ui/button';
-import { Badge } from '../ui/badge';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '../ui/dialog';
-import { Input } from '../ui/input';
-import { Label } from '../ui/label';
-import { Textarea } from '../ui/textarea';
-import { ImageWithFallback } from '../imgError/ImageWithFallback';
+import { useEffect, useState } from "react";
+import { Plus, Eye, Edit, Trash2 } from "lucide-react";
+import { Card } from "../ui/card";
+import { Button } from "../ui/button";
+import { Badge } from "../ui/badge";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter
+} from "../ui/dialog";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
+import { Textarea } from "../ui/textarea";
+import { ImageWithFallback } from "../imgError/ImageWithFallback";
 
-interface Listing {
-  id: number;
-  image: string;
-  title: string;
-  price: number;
-  status: 'active' | 'sold';
-  views: number;
-  description: string;
+// Import the Page type from App.tsx
+import type { Page } from "../App";
+import type { Listing } from "../backend/types/listing_type";
+
+interface ListingsProps {
+  onNavigate: (page: Page) => void;
 }
 
-const initialListings: Listing[] = [
-  {
-    id: 1,
-    image: 'https://images.unsplash.com/photo-1722506724411-9d3ea21702c9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkZXNrJTIwbGFtcCUyMG1vZGVybnxlbnwxfHx8fDE3NjI0MjcxMTB8MA&ixlib=rb-4.1.0&q=80&w=1080',
-    title: 'Modern Desk Lamp',
-    price: 25,
-    status: 'sold',
-    views: 47,
-    description: 'Adjustable desk lamp, perfect for studying',
-  },
-  {
-    id: 2,
-    image: 'https://images.unsplash.com/photo-1540961403310-79825242906e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtaW5pJTIwZnJpZGdlfGVufDF8fHx8MTc2MjQ3MjM5Mnww&ixlib=rb-4.1.0&q=80&w=1080',
-    title: 'Mini Fridge',
-    price: 80,
-    status: 'sold',
-    views: 92,
-    description: 'Compact mini fridge, great condition',
-  },
-  {
-    id: 3,
-    image: 'https://images.unsplash.com/photo-1608354580875-30bd4168b351?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb2ZmZWUlMjBtYWtlcnxlbnwxfHx8fDE3NjI0Mzg3NDd8MA&ixlib=rb-4.1.0&q=80&w=1080',
-    title: 'Coffee Maker',
-    price: 35,
-    status: 'active',
-    views: 28,
-    description: 'Single-serve coffee maker, barely used',
-  },
-  {
-    id: 4,
-    image: 'https://images.unsplash.com/photo-1610012524257-d8910048e208?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxiYWNrcGFjayUyMHN0dWRlbnR8ZW58MXx8fHwxNzYyNDQyOTA1fDA&ixlib=rb-4.1.0&q=80&w=1080',
-    title: 'Backpack',
-    price: 40,
-    status: 'active',
-    views: 63,
-    description: 'Durable backpack with laptop compartment',
-  },
-];
-
-export default function MyListings() {
-  const [listings, setListings] = useState<Listing[]>(initialListings);
+export default function MyListings({ onNavigate }: ListingsProps) {
+  const [listings, setListings] = useState<Listing[]>([]);
   const [showAddDialog, setShowAddDialog] = useState(false);
   const [editingListing, setEditingListing] = useState<Listing | null>(null);
-  const [newTitle, setNewTitle] = useState('');
-  const [newPrice, setNewPrice] = useState('');
-  const [newDescription, setNewDescription] = useState('');
+  const [newTitle, setNewTitle] = useState("");
+  const [newPrice, setNewPrice] = useState("");
+  const [newDescription, setNewDescription] = useState("");
+
+  // Fetch listings from backend
+  useEffect(() => {
+    fetch("http://localhost:4000/api/listings")
+      .then((r) => r.json())
+      .then((data) => setListings(data.data))
+      .catch((err) => console.error(err));
+  }, []);
 
   const handleDelete = (id: number) => {
     setListings(listings.filter((listing) => listing.id !== id));
@@ -87,19 +60,30 @@ export default function MyListings() {
             : listing
         )
       );
+    } else {
+      const newListing: Listing = {
+        id: Math.max(...listings.map(l => l.id)) + 1,
+        title: newTitle,
+        price: Number(newPrice),
+        description: newDescription,
+        image: "https://via.placeholder.com/150",
+        status: "active",
+        views: 0
+      };
+      setListings([newListing, ...listings]);
     }
     setShowAddDialog(false);
     setEditingListing(null);
-    setNewTitle('');
-    setNewPrice('');
-    setNewDescription('');
+    setNewTitle("");
+    setNewPrice("");
+    setNewDescription("");
   };
 
   const handleAddNew = () => {
     setEditingListing(null);
-    setNewTitle('');
-    setNewPrice('');
-    setNewDescription('');
+    setNewTitle("");
+    setNewPrice("");
+    setNewDescription("");
     setShowAddDialog(true);
   };
 
@@ -135,14 +119,14 @@ export default function MyListings() {
               <div className="flex items-start justify-between gap-2 mb-2">
                 <h4 className="text-slate-900">{listing.title}</h4>
                 <Badge
-                  variant={listing.status === 'active' ? 'default' : 'secondary'}
+                  variant={listing.status === "active" ? "default" : "secondary"}
                   className={
-                    listing.status === 'active'
-                      ? 'bg-green-100 text-green-700 hover:bg-green-100'
-                      : 'bg-slate-200 text-slate-700 hover:bg-slate-200'
+                    listing.status === "active"
+                      ? "bg-green-100 text-green-700 hover:bg-green-100"
+                      : "bg-slate-200 text-slate-700 hover:bg-slate-200"
                   }
                 >
-                  {listing.status === 'active' ? 'Active' : 'Sold'}
+                  {listing.status === "active" ? "Active" : "Sold"}
                 </Badge>
               </div>
               <p className="text-slate-900 mb-3">${listing.price}</p>
@@ -156,7 +140,7 @@ export default function MyListings() {
                   size="sm"
                   onClick={() => handleEdit(listing)}
                   className="flex-1 border-slate-300 text-slate-700 hover:bg-slate-50"
-                  disabled={listing.status === 'sold'}
+                  disabled={listing.status === "sold"}
                 >
                   <Edit className="w-4 h-4 mr-1" />
                   Edit
@@ -181,7 +165,7 @@ export default function MyListings() {
         <DialogContent className="bg-white">
           <DialogHeader>
             <DialogTitle>
-              {editingListing ? 'Edit Listing' : 'Add New Listing'}
+              {editingListing ? "Edit Listing" : "Add New Listing"}
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-4">
@@ -230,7 +214,7 @@ export default function MyListings() {
               onClick={handleSave}
               className="bg-[#0055B7] hover:bg-[#002145] text-white"
             >
-              {editingListing ? 'Save Changes' : 'Add Listing'}
+              {editingListing ? "Save Changes" : "Add Listing"}
             </Button>
           </DialogFooter>
         </DialogContent>
