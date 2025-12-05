@@ -1,7 +1,7 @@
 import express from "express";
 import fs from "fs";
 import path from "path";
-import { Listing } from "../types/listing_type";
+import type { Listing } from "../types/listing_type";
 
 const router = express.Router();
 const dataPath = path.join(__dirname, "../data/listing_data.json");
