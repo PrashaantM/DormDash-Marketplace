@@ -1,4 +1,4 @@
-import { Transaction } from "./types/transaction_type";
+import type { Transaction } from "./types/transaction_type";
 import path from "path";
 import fs from "fs";
 
