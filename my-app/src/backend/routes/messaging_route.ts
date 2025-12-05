@@ -1,24 +1,20 @@
 import express from 'express';
-import { chats } from '../data/message_data';
+import type { Chat } from '../types/message_type';
+import fs from 'fs';
+import path from 'path';
 
 const router = express.Router();
 
 // GET /api/messages
-router.get('/', (_req, res) => {
+router.get('/', (req, res) => {
+  const filePath = path.join(__dirname, '../data/message_data.json');
+  const rawData = fs.readFileSync(filePath, 'utf-8');
+  const messages: Chat[] = JSON.parse(rawData);
+
   res.json({
     success: true,
-    data: chats,
+    data: messages
   });
-});
-
-// GET /api/messages/:id
-router.get('/:id', (req, res) => {
-  const chat = chats.find(c => c.id === parseInt(req.params.id));
-  if (chat) {
-    res.json({ success: true, data: chat });
-  } else {
-    res.status(404).json({ success: false, message: 'Chat not found' });
-  }
 });
 
 export default router;
