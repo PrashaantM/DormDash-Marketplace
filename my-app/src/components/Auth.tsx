@@ -4,64 +4,79 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
+import axios from "axios";
+import { UserType } from "./user_type";
 
-interface AuthProps {
-  onLogin: (name: string, email: string) => void;
-}
+const API_URL = "http://localhost:4000/api/auth";
 
-export default function Auth({ onLogin }: AuthProps) {
-  const [loginEmail, setLoginEmail] = useState("");
-  const [loginPassword, setLoginPassword] = useState("");
-  const [signupName, setSignupName] = useState("");
-  const [signupEmail, setSignupEmail] = useState("");
-  const [signupPassword, setSignupPassword] = useState("");
-  const [signupConfirmPassword, setSignupConfirmPassword] = useState("");
+const Auth = () => {
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [token, setToken] = useState("");
+  const [sessionToken, setSessionToken] = useState("");
+  const [message, setMessage] = useState("");
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const register = async () => {
     try {
-      const res = await fetch("http://localhost:4000/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: loginEmail, password: loginPassword }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        onLogin(data.user.name, data.user.email);
-      } else {
-        alert(data.message);
-      }
-    } catch (err) {
-      alert("Login failed");
+      const res = await axios.post(`${API_URL}/register`, { username, email, password });
+      setMessage(`Registered! Verification token: ${res.data.verificationToken}`);
+    } catch (err: any) {
+      setMessage(err.response?.data?.error || "Error registering");
     }
   };
 
-  const handleSignup = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (signupPassword !== signupConfirmPassword) {
-      alert("Passwords do not match!");
-      return;
-    }
+  const verify = async () => {
     try {
-      const res = await fetch("http://localhost:4000/api/auth/signup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: signupName,
-          email: signupEmail,
-          password: signupPassword,
-        }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        onLogin(data.user.name, data.user.email);
-      } else {
-        alert(data.message);
-      }
-    } catch (err) {
-      alert("Signup failed");
+      const res = await axios.post(`${API_URL}/verify`, { username, token });
+      setMessage(res.data.message);
+    } catch (err: any) {
+      setMessage(err.response?.data?.error || "Error verifying");
     }
   };
+
+  const login = async () => {
+    try {
+      const res = await axios.post(`${API_URL}/login`, { username, password });
+      setSessionToken(res.data.sessionToken);
+      setMessage("Login successful!");
+    } catch (err: any) {
+      setMessage(err.response?.data?.error || "Login failed");
+    }
+  };
+
+  const getMe = async () => {
+    try {
+      const res = await axios.get(`${API_URL}/me`, { params: { sessionToken } });
+      setMessage(`Logged in as: ${res.data.username}`);
+    } catch (err: any) {
+      setMessage(err.response?.data?.error || "Error fetching user");
+    }
+  };
+
+  return (
+    <div style={{ maxWidth: "400px", margin: "0 auto" }}>
+      <h2>Register</h2>
+      <input placeholder="Username" value={username} onChange={e => setUsername(e.target.value)} />
+      <input placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} />
+      <input placeholder="Password" type="password" value={password} onChange={e => setPassword(e.target.value)} />
+      <button onClick={register}>Register</button>
+
+      <h2>Verify</h2>
+      <input placeholder="Verification Token" value={token} onChange={e => setToken(e.target.value)} />
+      <button onClick={verify}>Verify</button>
+
+      <h2>Login</h2>
+      <button onClick={login}>Login</button>
+      <button onClick={getMe}>Get Current User</button>
+
+      <p>{message}</p>
+    </div>
+  );
+};
+
+export default Auth;
+
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#002145] via-[#0055B7] to-[#002145] flex items-center justify-center p-4">

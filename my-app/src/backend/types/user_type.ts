@@ -1,7 +1,9 @@
-export interface User {
-  id: number;
-  name: string;
+export interface UserType {
+  username: string;
   email: string;
-  password: string; // in real app, hashed
-  verified: boolean;
+  isVerified: boolean;
+  isAdmin: boolean;
+  createdAt: string;
+  lastLogin?: string;
+  sessionToken?: string;
 }

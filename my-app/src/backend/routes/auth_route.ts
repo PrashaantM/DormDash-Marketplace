@@ -1,53 +1,110 @@
-import express from "express";
+import { Router } from "express";
 import fs from "fs";
 import path from "path";
-import type { User } from "../types/user_type";
+import bcrypt from "bcrypt";
+import { v4 as uuidv4 } from "uuid";
+import type { UserType } from "../user_type";
 
-const router = express.Router();
-const usersFile = path.join(__dirname, "../data/users_data.json");
+const router = Router();
+const DATA_FILE = path.join(__dirname, "../users_data.json");
 
-// Helper: read JSON file
-const readUsers = (): User[] => {
-  const data = fs.readFileSync(usersFile, "utf-8");
-  return JSON.parse(data);
+// Load users from JSON
+const loadUsers = (): Record<string, UserType & { passwordHash: string }> => {
+  if (!fs.existsSync(DATA_FILE)) return {};
+  const raw = fs.readFileSync(DATA_FILE, "utf-8");
+  return JSON.parse(raw);
 };
 
-// Helper: write JSON file
-const writeUsers = (users: User[]) => {
-  fs.writeFileSync(usersFile, JSON.stringify(users, null, 2));
+// Save users to JSON
+const saveUsers = (users: Record<string, UserType & { passwordHash: string }>) => {
+  fs.writeFileSync(DATA_FILE, JSON.stringify(users, null, 2));
 };
 
-// POST /api/auth/login
-router.post("/login", (req, res) => {
-  const { email, password } = req.body;
-  const users = readUsers();
-  const user = users.find(u => u.email === email && u.password === password);
+// Register
+router.post("/register", (req, res) => {
+  const { username, email, password } = req.body;
+  const users = loadUsers();
+  if (users[username.toLowerCase()]) return res.status(400).json({ error: "Username exists" });
 
-  if (!user) return res.status(401).json({ success: false, message: "Invalid credentials" });
-  if (!user.verified) return res.status(403).json({ success: false, message: "Account not verified" });
+  const verificationToken = uuidv4();
+  const passwordHash = bcrypt.hashSync(password, 10);
+  const newUser: UserType & { passwordHash: string } = {
+    username,
+    email,
+    passwordHash,
+    isVerified: false,
+    verificationToken,
+    isAdmin: false,
+    createdAt: new Date().toISOString(),
+  };
+  users[username.toLowerCase()] = newUser;
+  saveUsers(users);
 
-  res.json({ success: true, user: { id: user.id, name: user.name, email: user.email } });
+  res.json({
+    message: "Account created successfully!",
+    username: newUser.username,
+    email: newUser.email,
+    verificationToken,
+    warning: "⚠️ Save your verification token! You must verify before login.",
+  });
 });
 
-// POST /api/auth/signup
-router.post("/signup", (req, res) => {
-  const { name, email, password } = req.body;
-  const users = readUsers();
-  const exists = users.find(u => u.email === email);
-  if (exists) return res.status(400).json({ success: false, message: "Email already exists" });
+// Verify
+router.post("/verify", (req, res) => {
+  const { username, token } = req.body;
+  const users = loadUsers();
+  const user = users[username.toLowerCase()];
+  if (!user) return res.status(404).json({ error: "User not found" });
+  if (user.verificationToken === token) {
+    user.isVerified = true;
+    saveUsers(users);
+    res.json({ message: "Email verified successfully!" });
+  } else {
+    res.status(400).json({ error: "Invalid verification token" });
+  }
+});
 
-  const newUser: User = {
-    id: users.length + 1,
-    name,
-    email,
-    password,
-    verified: true // auto-verified for now
-  };
+// Login
+router.post("/login", (req, res) => {
+  const { username, password } = req.body;
+  const users = loadUsers();
+  const user = users[username.toLowerCase()];
+  if (!user) return res.status(404).json({ error: "User not found" });
+  if (!user.isVerified) return res.status(400).json({ error: "User not verified" });
+  if (!bcrypt.compareSync(password, user.passwordHash)) return res.status(400).json({ error: "Invalid password" });
 
-  users.push(newUser);
-  writeUsers(users);
+  user.sessionToken = uuidv4();
+  user.lastLogin = new Date().toISOString();
+  saveUsers(users);
 
-  res.json({ success: true, user: { id: newUser.id, name: newUser.name, email: newUser.email } });
+  res.json({ message: "Login successful!", sessionToken: user.sessionToken });
+});
+
+// Logout
+router.post("/logout", (req, res) => {
+  const { sessionToken } = req.body;
+  const users = loadUsers();
+  const user = Object.values(users).find((u) => u.sessionToken === sessionToken);
+  if (!user) return res.status(400).json({ error: "Invalid session token" });
+  delete user.sessionToken;
+  saveUsers(users);
+  res.json({ message: "Logout successful!" });
+});
+
+// Current user
+router.get("/me", (req, res) => {
+  const sessionToken = req.query.sessionToken as string;
+  const users = loadUsers();
+  const user = Object.values(users).find((u) => u.sessionToken === sessionToken);
+  if (!user) return res.status(401).json({ error: "Invalid session token" });
+  res.json({
+    username: user.username,
+    email: user.email,
+    isVerified: user.isVerified,
+    isAdmin: user.isAdmin,
+    createdAt: user.createdAt,
+    lastLogin: user.lastLogin,
+  });
 });
 
 export default router;
