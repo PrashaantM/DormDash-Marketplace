@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "name": "Eren Jaegar",
+    "email": "founding.titan@ubc.ca",
+    "password": "Rumbling123",
+    "verified": true
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "reviewerName": "Emma Wilson",
+    "reviewerInitials": "EW",
+    "rating": 5,
+    "comment": "Great seller! The textbook was in perfect condition and Alex was very responsive to messages. Highly recommend!",
+    "date": "Nov 4, 2025",
+    "type": "received"
+  },
+  {
+    "id": 2,
+    "reviewerName": "Michael Chen",
+    "reviewerInitials": "MC",
+    "rating": 5,
+    "comment": "Quick and easy transaction. Item exactly as described. Would buy from again!",
+    "date": "Nov 2, 2025",
+    "type": "received"
+  },
+  {
+    "id": 3,
+    "reviewerName": "Sarah Johnson",
+    "reviewerInitials": "SJ",
+    "rating": 4,
+    "comment": "Good experience overall. The bike was as described and Alex was flexible with meeting times.",
+    "date": "Oct 30, 2025",
+    "type": "given"
+  },
+  {
+    "id": 4,
+    "reviewerName": "David Park",
+    "reviewerInitials": "DP",
+    "rating": 5,
+    "comment": "Very professional and friendly. Made the whole process smooth and easy. Thanks!",
+    "date": "Oct 28, 2025",
+    "type": "received"
+  },
+  {
+    "id": 5,
+    "reviewerName": "Lisa Martinez",
+    "reviewerInitials": "LM",
+    "rating": 4,
+    "comment": "Great buyer! Showed up on time and paid exactly as agreed. Smooth transaction.",
+    "date": "Oct 25, 2025",
+    "type": "given"
+  },
+  {
+    "id": 6,
+    "reviewerName": "James Taylor",
+    "reviewerInitials": "JT",
+    "rating": 5,
+    "comment": "Excellent communication and fast delivery. The mini fridge works perfectly!",
+    "date": "Oct 22, 2025",
+    "type": "received"
+  }
+]
