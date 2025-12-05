@@ -1,13 +1,14 @@
-import { Star, TrendingUp, Package, DollarSign } from 'lucide-react'; //npm install lucide-react
-
+import { Star, TrendingUp, Package, DollarSign } from 'lucide-react';
 import { Card } from '../ui/card';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
 import { ImageWithFallback } from "../imgError/ImageWithFallback";
 
+// Import the Page type from App.tsx
+import type { Page } from '../App';
 
 interface DashboardProps {
-  onNavigate: (page: string) => void;
+  onNavigate: (page: Page) => void;
 }
 
 const recentTransactions = [
@@ -52,6 +53,7 @@ const recentTransactions = [
 export default function Dashboard({ onNavigate }: DashboardProps) {
   return (
     <div className="p-8 max-w-7xl mx-auto">
+
       {/* Welcome Header */}
       <div className="mb-8">
         <div className="flex items-center gap-4 mb-2">
@@ -67,6 +69,7 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
 
       {/* Quick Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        
         <Card className="p-6 border-slate-200">
           <div className="flex items-center justify-between">
             <div>
@@ -77,6 +80,7 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
               <Package className="w-6 h-6 text-[#0055B7]" />
             </div>
           </div>
+
           <div className="flex items-center gap-1 mt-3 text-sm text-green-600">
             <TrendingUp className="w-4 h-4" />
             <span>+2 this month</span>
@@ -93,6 +97,7 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
               <DollarSign className="w-6 h-6 text-green-600" />
             </div>
           </div>
+
           <div className="flex items-center gap-1 mt-3 text-sm text-green-600">
             <TrendingUp className="w-4 h-4" />
             <span>+3 this month</span>
@@ -119,16 +124,19 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
                 </div>
               </div>
             </div>
+
             <div className="w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center">
               <Star className="w-6 h-6 text-amber-400" />
             </div>
           </div>
+
           <button
             onClick={() => onNavigate('reviews')}
             className="text-sm text-[#0055B7] hover:underline mt-3"
           >
             View all reviews
           </button>
+
         </Card>
       </div>
 
@@ -136,6 +144,7 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
       <div>
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-slate-900">Recent Transactions</h3>
+
           <Button
             variant="outline"
             onClick={() => onNavigate('listings')}
@@ -147,8 +156,12 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {recentTransactions.map((transaction) => (
-            <Card key={transaction.id} className="overflow-hidden border-slate-200 hover:shadow-lg transition-shadow">
+            <Card
+              key={transaction.id}
+              className="overflow-hidden border-slate-200 hover:shadow-lg transition-shadow"
+            >
               <div className="flex gap-4 p-4">
+
                 <div className="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0 bg-slate-100">
                   <ImageWithFallback
                     src={transaction.image}
@@ -156,9 +169,12 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
                     className="w-full h-full object-cover"
                   />
                 </div>
+
                 <div className="flex-1 min-w-0">
+
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <h4 className="text-slate-900 truncate">{transaction.title}</h4>
+
                     <Badge
                       variant={transaction.type === 'bought' ? 'default' : 'secondary'}
                       className={
@@ -170,19 +186,23 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
                       {transaction.type === 'bought' ? 'Bought' : 'Sold'}
                     </Badge>
                   </div>
+
                   <p className="text-slate-900 mb-2">${transaction.price}</p>
+
                   <div className="flex items-center justify-between text-sm">
                     <p className="text-slate-600">
                       {transaction.type === 'bought' ? 'From' : 'To'}: {transaction.seller}
                     </p>
                     <p className="text-slate-500">{transaction.date}</p>
                   </div>
+
                 </div>
               </div>
             </Card>
           ))}
         </div>
       </div>
+
     </div>
   );
 }

@@ -8,7 +8,13 @@ import Reviews from './components/Reviews';
 import Auth from './components/Auth';
 import Notifications from './components/Notifications';
 
-type Page = 'home' | 'messages' | 'notifications' | 'listings' | 'settings' | 'reviews';
+export type Page = 
+  | 'home'
+  | 'messages'
+  | 'notifications'
+  | 'listings'
+  | 'settings'
+  | 'reviews';
 
 export default function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
