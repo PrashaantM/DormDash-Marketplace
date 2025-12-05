@@ -5,11 +5,17 @@ import { Input } from "../ui/input";
 import { Label } from "../ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import axios from "axios";
-import { UserType } from "./user_type";
+import type { UserType } from "../backend/types/user_type";
+
+
 
 const API_URL = "http://localhost:4000/api/auth";
 
-const Auth = () => {
+interface AuthProps {
+  onLogin?: (username: string, email: string) => void;
+}
+
+const Auth: React.FC<AuthProps> = ({ onLogin }) => {
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -17,66 +23,56 @@ const Auth = () => {
   const [sessionToken, setSessionToken] = useState("");
   const [message, setMessage] = useState("");
 
+  // ---- REGISTER ----
   const register = async () => {
     try {
-      const res = await axios.post(`${API_URL}/register`, { username, email, password });
+      const res = await axios.post<{ verificationToken: string }>(
+        `${API_URL}/register`,
+        { username, email, password }
+      );
       setMessage(`Registered! Verification token: ${res.data.verificationToken}`);
     } catch (err: any) {
-      setMessage(err.response?.data?.error || "Error registering");
+      setMessage(err.response?.data?.detail || "Error registering");
     }
   };
 
+  // ---- VERIFY EMAIL ----
   const verify = async () => {
     try {
-      const res = await axios.post(`${API_URL}/verify`, { username, token });
+      const res = await axios.post<{ message: string }>(
+        `${API_URL}/verify`,
+        { username, token }
+      );
       setMessage(res.data.message);
     } catch (err: any) {
-      setMessage(err.response?.data?.error || "Error verifying");
+      setMessage(err.response?.data?.detail || "Error verifying");
     }
   };
 
+  // ---- LOGIN ----
   const login = async () => {
     try {
-      const res = await axios.post(`${API_URL}/login`, { username, password });
+      const res = await axios.post<{ sessionToken: string; username: string; email: string }>(
+        `${API_URL}/login`,
+        { username, password }
+      );
       setSessionToken(res.data.sessionToken);
       setMessage("Login successful!");
+      if (onLogin) onLogin(res.data.username, res.data.email);
     } catch (err: any) {
-      setMessage(err.response?.data?.error || "Login failed");
+      setMessage(err.response?.data?.detail || "Login failed");
     }
   };
 
+  // ---- GET CURRENT USER ----
   const getMe = async () => {
     try {
-      const res = await axios.get(`${API_URL}/me`, { params: { sessionToken } });
+      const res = await axios.get<UserType>(`${API_URL}/me`, { params: { sessionToken } });
       setMessage(`Logged in as: ${res.data.username}`);
     } catch (err: any) {
-      setMessage(err.response?.data?.error || "Error fetching user");
+      setMessage(err.response?.data?.detail || "Error fetching user");
     }
   };
-
-  return (
-    <div style={{ maxWidth: "400px", margin: "0 auto" }}>
-      <h2>Register</h2>
-      <input placeholder="Username" value={username} onChange={e => setUsername(e.target.value)} />
-      <input placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} />
-      <input placeholder="Password" type="password" value={password} onChange={e => setPassword(e.target.value)} />
-      <button onClick={register}>Register</button>
-
-      <h2>Verify</h2>
-      <input placeholder="Verification Token" value={token} onChange={e => setToken(e.target.value)} />
-      <button onClick={verify}>Verify</button>
-
-      <h2>Login</h2>
-      <button onClick={login}>Login</button>
-      <button onClick={getMe}>Get Current User</button>
-
-      <p>{message}</p>
-    </div>
-  );
-};
-
-export default Auth;
-
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#002145] via-[#0055B7] to-[#002145] flex items-center justify-center p-4">
@@ -97,16 +93,15 @@ export default Auth;
 
             {/* Login Form */}
             <TabsContent value="login">
-              <form onSubmit={handleLogin} className="space-y-4">
+              <div className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="login-email">University Email</Label>
+                  <Label htmlFor="login-username">Username</Label>
                   <Input
-                    id="login-email"
-                    type="email"
-                    placeholder="yourname@ubc.ca"
-                    value={loginEmail}
-                    onChange={(e) => setLoginEmail(e.target.value)}
-                    required
+                    id="login-username"
+                    type="text"
+                    placeholder="Your username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
                   />
                 </div>
                 <div className="space-y-2">
@@ -115,40 +110,40 @@ export default Auth;
                     id="login-password"
                     type="password"
                     placeholder="••••••••"
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
                   />
                 </div>
-                <Button type="submit" className="w-full bg-[#0055B7] hover:bg-[#002145] text-white">
-                  Sign In
+                <Button onClick={login} className="w-full bg-[#0055B7] hover:bg-[#002145] text-white">
+                  Login
                 </Button>
-              </form>
+                <Button onClick={getMe} className="w-full bg-gray-600 hover:bg-gray-700 text-white">
+                  Get Current User
+                </Button>
+              </div>
             </TabsContent>
 
             {/* Signup Form */}
             <TabsContent value="signup">
-              <form onSubmit={handleSignup} className="space-y-4">
+              <div className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="signup-name">Full Name</Label>
+                  <Label htmlFor="signup-username">Username</Label>
                   <Input
-                    id="signup-name"
+                    id="signup-username"
                     type="text"
-                    placeholder="Alex Sanders"
-                    value={signupName}
-                    onChange={(e) => setSignupName(e.target.value)}
-                    required
+                    placeholder="Your username"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="signup-email">University Email</Label>
+                  <Label htmlFor="signup-email">Email</Label>
                   <Input
                     id="signup-email"
                     type="email"
                     placeholder="yourname@ubc.ca"
-                    value={signupEmail}
-                    onChange={(e) => setSignupEmail(e.target.value)}
-                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                   />
                 </div>
                 <div className="space-y-2">
@@ -157,30 +152,34 @@ export default Auth;
                     id="signup-password"
                     type="password"
                     placeholder="••••••••"
-                    value={signupPassword}
-                    onChange={(e) => setSignupPassword(e.target.value)}
-                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="signup-confirm">Confirm Password</Label>
+                  <Label htmlFor="signup-token">Verification Token</Label>
                   <Input
-                    id="signup-confirm"
-                    type="password"
-                    placeholder="••••••••"
-                    value={signupConfirmPassword}
-                    onChange={(e) => setSignupConfirmPassword(e.target.value)}
-                    required
+                    id="signup-token"
+                    type="text"
+                    placeholder="Verification token (after registration)"
+                    value={token}
+                    onChange={(e) => setToken(e.target.value)}
                   />
                 </div>
-                <Button type="submit" className="w-full bg-[#0055B7] hover:bg-[#002145] text-white">
-                  Create Account
+                <Button onClick={register} className="w-full bg-[#0055B7] hover:bg-[#002145] text-white">
+                  Register
                 </Button>
-              </form>
+                <Button onClick={verify} className="w-full bg-gray-600 hover:bg-gray-700 text-white">
+                  Verify Email
+                </Button>
+              </div>
             </TabsContent>
           </Tabs>
+          <p className="mt-4 text-red-400">{message}</p>
         </Card>
       </div>
     </div>
   );
-}
+};
+
+export default Auth;

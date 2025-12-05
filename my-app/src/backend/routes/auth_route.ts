@@ -3,7 +3,7 @@ import fs from "fs";
 import path from "path";
 import bcrypt from "bcrypt";
 import { v4 as uuidv4 } from "uuid";
-import type { UserType } from "../user_type";
+import type { UserType } from "../types/user_type";
 
 const router = Router();
 const DATA_FILE = path.join(__dirname, "../users_data.json");
