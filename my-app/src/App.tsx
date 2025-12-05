@@ -57,7 +57,7 @@ export default function App() {
       case 'home':
         return <Dashboard onNavigate={setCurrentPage} />;
       case 'listings':
-        return <MyListings />;
+      return <MyListings onNavigate={setCurrentPage} />;
       case 'messages':
         return <Messaging />;
       case 'notifications':
