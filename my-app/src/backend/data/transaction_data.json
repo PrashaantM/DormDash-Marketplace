@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "image": "https://images.unsplash.com/photo-1707586234446-a1338e496161?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080",
+    "title": "Biology 200 Textbook",
+    "price": 45,
+    "seller": "Emma Wilson",
+    "type": "bought",
+    "date": "2 days ago"
+  },
+  {
+    "id": 2,
+    "image": "https://images.unsplash.com/photo-1722506724411-9d3ea21702c9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080",
+    "title": "Modern Desk Lamp",
+    "price": 25,
+    "seller": "Michael Chen",
+    "type": "sold",
+    "date": "3 days ago"
+  },
+  {
+    "id": 3,
+    "image": "https://images.unsplash.com/photo-1741676516502-69250deb38ca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080",
+    "title": "Campus Bike",
+    "price": 120,
+    "seller": "Sarah Johnson",
+    "type": "bought",
+    "date": "5 days ago"
+  },
+  {
+    "id": 4,
+    "image": "https://images.unsplash.com/photo-1540961403310-79825242906e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1080",
+    "title": "Mini Fridge",
+    "price": 80,
+    "seller": "David Park",
+    "type": "sold",
+    "date": "1 week ago"
+  }
+]
