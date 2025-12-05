@@ -1,127 +1,25 @@
-import { useState } from 'react';
-import { MessageSquare, DollarSign, Star, Package, Bell, CheckCheck } from 'lucide-react';
-import { Card } from '../ui/card';
-import { Button } from '../ui/button';
-import { Badge } from '../ui/badge';
-
-interface Notification {
-  id: number;
-  type: 'message' | 'sale' | 'purchase' | 'review' | 'system';
-  title: string;
-  description: string;
-  time: string;
-  isRead: boolean;
-  userName?: string;
-  userInitials?: string;
-}
-
-const initialNotifications: Notification[] = [
-  {
-    id: 1,
-    type: 'message',
-    title: 'New message from Emma Wilson',
-    description: 'Great! Can we meet at the library?',
-    time: '2 minutes ago',
-    isRead: false,
-    userName: 'Emma Wilson',
-    userInitials: 'EW',
-  },
-  {
-    id: 2,
-    type: 'sale',
-    title: 'Item sold!',
-    description: 'Your Coffee Maker has been purchased by Michael Chen',
-    time: '1 hour ago',
-    isRead: false,
-    userName: 'Michael Chen',
-    userInitials: 'MC',
-  },
-  {
-    id: 3,
-    type: 'message',
-    title: 'New message from Michael Chen',
-    description: 'Does it come with filters?',
-    time: '1 hour ago',
-    isRead: false,
-    userName: 'Michael Chen',
-    userInitials: 'MC',
-  },
-  {
-    id: 4,
-    type: 'review',
-    title: 'New review received',
-    description: 'Emma Wilson left you a 5-star review',
-    time: '3 hours ago',
-    isRead: false,
-    userName: 'Emma Wilson',
-    userInitials: 'EW',
-  },
-  {
-    id: 5,
-    type: 'purchase',
-    title: 'Purchase confirmed',
-    description: 'You successfully purchased Biology 200 Textbook from Emma Wilson',
-    time: '2 days ago',
-    isRead: true,
-    userName: 'Emma Wilson',
-    userInitials: 'EW',
-  },
-  {
-    id: 6,
-    type: 'system',
-    title: 'Price drop alert',
-    description: 'An item on your wishlist has dropped in price',
-    time: '2 days ago',
-    isRead: true,
-  },
-  {
-    id: 7,
-    type: 'sale',
-    title: 'Item sold!',
-    description: 'Your Modern Desk Lamp has been purchased by David Park',
-    time: '3 days ago',
-    isRead: true,
-    userName: 'David Park',
-    userInitials: 'DP',
-  },
-  {
-    id: 8,
-    type: 'review',
-    title: 'New review received',
-    description: 'Michael Chen left you a 5-star review',
-    time: '4 days ago',
-    isRead: true,
-    userName: 'Michael Chen',
-    userInitials: 'MC',
-  },
-  {
-    id: 9,
-    type: 'message',
-    title: 'New message from Sarah Johnson',
-    description: 'Thanks for the quick delivery!',
-    time: '5 days ago',
-    isRead: true,
-    userName: 'Sarah Johnson',
-    userInitials: 'SJ',
-  },
-  {
-    id: 10,
-    type: 'system',
-    title: 'Welcome to DormDash!',
-    description: 'Complete your profile to start buying and selling on campus',
-    time: '1 week ago',
-    isRead: true,
-  },
-];
+import { useEffect, useState } from "react";
+import { MessageSquare, DollarSign, Star, Package, Bell, CheckCheck } from "lucide-react";
+import { Card } from "../ui/card";
+import { Button } from "../ui/button";
+import { Badge } from "../ui/badge";
+import type { NotificationType } from "../backend/types/notification_type";
 
 export default function Notifications() {
-  const [notifications, setNotifications] = useState<Notification[]>(initialNotifications);
-  const [filter, setFilter] = useState<'all' | 'unread'>('all');
+  const [notifications, setNotifications] = useState<NotificationType[]>([]);
+  const [filter, setFilter] = useState<"all" | "unread">("all");
+
+  useEffect(() => {
+    fetch("http://localhost:4000/api/notifications")
+      .then((res) => res.json())
+      .then((data) => setNotifications(data.data));
+  }, []);
 
   const unreadCount = notifications.filter((n) => !n.isRead).length;
-  const displayNotifications = filter === 'unread' 
-    ? notifications.filter((n) => !n.isRead) 
-    : notifications;
+  const displayNotifications =
+    filter === "unread"
+      ? notifications.filter((n) => !n.isRead)
+      : notifications;
 
   const handleMarkAsRead = (id: number) => {
     setNotifications(
@@ -135,15 +33,15 @@ export default function Notifications() {
 
   const getNotificationIcon = (type: string) => {
     switch (type) {
-      case 'message':
+      case "message":
         return <MessageSquare className="w-5 h-5" />;
-      case 'sale':
+      case "sale":
         return <DollarSign className="w-5 h-5" />;
-      case 'purchase':
+      case "purchase":
         return <Package className="w-5 h-5" />;
-      case 'review':
+      case "review":
         return <Star className="w-5 h-5" />;
-      case 'system':
+      case "system":
         return <Bell className="w-5 h-5" />;
       default:
         return <Bell className="w-5 h-5" />;
@@ -152,18 +50,18 @@ export default function Notifications() {
 
   const getNotificationColor = (type: string) => {
     switch (type) {
-      case 'message':
-        return 'bg-blue-100 text-[#0055B7]';
-      case 'sale':
-        return 'bg-green-100 text-green-600';
-      case 'purchase':
-        return 'bg-purple-100 text-purple-600';
-      case 'review':
-        return 'bg-amber-100 text-amber-600';
-      case 'system':
-        return 'bg-slate-100 text-slate-600';
+      case "message":
+        return "bg-blue-100 text-[#0055B7]";
+      case "sale":
+        return "bg-green-100 text-green-600";
+      case "purchase":
+        return "bg-purple-100 text-purple-600";
+      case "review":
+        return "bg-amber-100 text-amber-600";
+      case "system":
+        return "bg-slate-100 text-slate-600";
       default:
-        return 'bg-slate-100 text-slate-600';
+        return "bg-slate-100 text-slate-600";
     }
   };
 
@@ -199,23 +97,23 @@ export default function Notifications() {
       {/* Filter Tabs */}
       <div className="flex gap-2 mb-6">
         <Button
-          variant={filter === 'all' ? 'default' : 'outline'}
-          onClick={() => setFilter('all')}
+          variant={filter === "all" ? "default" : "outline"}
+          onClick={() => setFilter("all")}
           className={
-            filter === 'all'
-              ? 'bg-[#0055B7] hover:bg-[#002145] text-white'
-              : 'border-slate-300 text-slate-700 hover:bg-slate-50'
+            filter === "all"
+              ? "bg-[#0055B7] hover:bg-[#002145] text-white"
+              : "border-slate-300 text-slate-700 hover:bg-slate-50"
           }
         >
           All Notifications ({notifications.length})
         </Button>
         <Button
-          variant={filter === 'unread' ? 'default' : 'outline'}
-          onClick={() => setFilter('unread')}
+          variant={filter === "unread" ? "default" : "outline"}
+          onClick={() => setFilter("unread")}
           className={
-            filter === 'unread'
-              ? 'bg-[#0055B7] hover:bg-[#002145] text-white'
-              : 'border-slate-300 text-slate-700 hover:bg-slate-50'
+            filter === "unread"
+              ? "bg-[#0055B7] hover:bg-[#002145] text-white"
+              : "border-slate-300 text-slate-700 hover:bg-slate-50"
           }
         >
           Unread ({unreadCount})
@@ -237,7 +135,9 @@ export default function Notifications() {
             <Card
               key={notification.id}
               className={`p-4 border-slate-200 transition-all hover:shadow-md ${
-                !notification.isRead ? 'bg-blue-50/50 border-l-4 border-l-[#0055B7]' : ''
+                !notification.isRead
+                  ? "bg-blue-50/50 border-l-4 border-l-[#0055B7]"
+                  : ""
               }`}
             >
               <div className="flex gap-4">
