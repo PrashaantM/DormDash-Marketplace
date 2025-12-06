@@ -40,6 +40,7 @@
     "@radix-ui/react-tabs": "^1.1.13",
     "@radix-ui/react-toggle": "^1.1.10",
     "@radix-ui/react-tooltip": "^1.2.8",
+    "axios": "^1.13.2",
     "bcrypt": "^6.0.0",
     "better-sqlite3": "^12.4.1",
     "class-variance-authority": "^0.7.1",
@@ -66,7 +67,8 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "backend": "ts-node src/backend/server.ts"
+    "backend": "ts-node -P tsconfig.backend.json src/backend/server.ts",
+    "dev": "vite"
   },
   "repository": {
     "type": "git",

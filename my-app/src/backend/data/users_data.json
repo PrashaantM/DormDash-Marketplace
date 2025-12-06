@@ -1,9 +1,31 @@
-[
-  {
-    "id": 1,
-    "name": "Eren Jaegar",
-    "email": "founding.titan@ubc.ca",
-    "password": "Rumbling123",
-    "verified": true
+{
+  "admin_user": {
+    "username": "admin_user",
+    "email": "sakshamjoshi087@gmail.com",
+    "passwordHash": "$2b$10$BG9JtF1U4wLckvOIOaN3weQSAMFy7Ltv2OdeJeTQLq8.6PmcLISni",
+    "isVerified": false,
+    "verificationToken": "823411b2-baf5-4df9-8a9f-6befc01555f4",
+    "isAdmin": false,
+    "createdAt": "2025-12-05T23:54:44.165Z"
+  },
+  "sakshamjoshi": {
+    "username": "sakshamjoshi",
+    "email": "sakshamjoshi0877@gmail.com",
+    "passwordHash": "$2b$10$cKw6ff.lwPq.otP2JFuJmeYC5YoA4mA6SJdTTafUAjhmv6Js47oWe",
+    "isVerified": false,
+    "verificationToken": "4eb4706b-8189-476c-a12f-6c04945f018f",
+    "isAdmin": false,
+    "createdAt": "2025-12-05T23:55:52.125Z"
+  },
+  "sakshamjoshii8": {
+    "username": "sakshamjoshii8",
+    "email": "sakshamjoshi0874@gmail.com",
+    "passwordHash": "$2b$10$OUocFlCQHuvx9vEFHpI3puoLNpqbXT2H74Rtbp2O0/1Nh6vLfdULy",
+    "isVerified": true,
+    "verificationToken": "f00fb930-8646-4f41-9b1d-8d0cc9afb8eb",
+    "isAdmin": false,
+    "createdAt": "2025-12-05T23:59:29.398Z",
+    "sessionToken": "c4bffc17-7925-492f-9155-646f0616184c",
+    "lastLogin": "2025-12-06T00:01:04.576Z"
   }
-]
+}

@@ -6,7 +6,8 @@ import { v4 as uuidv4 } from "uuid";
 import type { UserType } from "../types/user_type";
 
 const router = Router();
-const DATA_FILE = path.join(__dirname, "../users_data.json");
+const DATA_FILE = path.join(__dirname, "../data/users_data.json");
+
 
 // Load users from JSON
 const loadUsers = (): Record<string, UserType & { passwordHash: string }> => {
