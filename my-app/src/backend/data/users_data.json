@@ -27,5 +27,25 @@
     "createdAt": "2025-12-05T23:59:29.398Z",
     "sessionToken": "c4bffc17-7925-492f-9155-646f0616184c",
     "lastLogin": "2025-12-06T00:01:04.576Z"
+  },
+  "joshi123": {
+    "username": "joshi123",
+    "email": "saksham@example.com",
+    "passwordHash": "$2b$10$jsBfLmGnJRSNIPPj6w.tIu3HNoAZVIIw/ggRw52J09GuoEArHk4bS",
+    "isVerified": true,
+    "verificationToken": "e1c5226c-b962-47f2-99c2-8462271f8f08",
+    "isAdmin": false,
+    "createdAt": "2025-12-06T01:33:57.787Z",
+    "sessionToken": "3dffdf4f-5570-4d2d-b533-ffeb206dc349",
+    "lastLogin": "2025-12-06T01:34:47.074Z"
+  },
+  "joshi1": {
+    "username": "joshi1",
+    "email": "joshi@gmail.com",
+    "passwordHash": "$2b$10$XPbP.EtLIHS.zTA/EUUsDecduTnA2Rvi1XTI9StWNF/u2FiVzx..C",
+    "isVerified": true,
+    "verificationToken": "181a0200-7dc0-4799-b7d7-c90f4674fc54",
+    "isAdmin": false,
+    "createdAt": "2025-12-06T01:36:42.355Z"
   }
 }

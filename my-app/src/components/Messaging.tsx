@@ -13,7 +13,7 @@ export default function Messaging() {
   const [messageText, setMessageText] = useState('');
 
   useEffect(() => {
-    fetch('http://localhost:4000/api/messages')
+    fetch('http://localhost:4000/api/messaging')
       .then((res) => res.json())
       .then((data) => {
         const typedChats: Chat[] = data.data.map((chat: any) => ({

@@ -23,6 +23,18 @@ const Auth: React.FC<AuthProps> = ({ onLogin }) => {
   const [sessionToken, setSessionToken] = useState("");
   const [message, setMessage] = useState("");
 
+    // ---- DUMMY LOGIN (no backend) ----
+  const dummyLogin = () => {
+    const dummyUsername = "DummyUser";
+    const dummyEmail = "dummy@ubc.ca";
+
+    setMessage("Logged in as dummy user (no backend auth).");
+    if (onLogin) {
+      onLogin(dummyUsername, dummyEmail);
+    }
+  };
+
+
   // ---- REGISTER ----
   const register = async () => {
     try {
@@ -120,6 +132,14 @@ const Auth: React.FC<AuthProps> = ({ onLogin }) => {
                 <Button onClick={getMe} className="w-full bg-gray-600 hover:bg-gray-700 text-white">
                   Get Current User
                 </Button>
+                    <Button
+      type="button"
+      onClick={dummyLogin}
+      className="w-full bg-green-600 hover:bg-green-700 text-white"
+    >
+      Dummy Login (Skip Auth)
+    </Button>
+
               </div>
             </TabsContent>
 
