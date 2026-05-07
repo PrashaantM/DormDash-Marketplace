@@ -1,3 +1,5 @@
+This repository is a personal archival version of a COSC 305 (UBC) team project originally hosted under a university GitHub organization (L03_DormDashers), recreated to preserve full commit history and enable portfolio access after the original repo was made private.
+
 ## Final Status Report – DormDashers (L03)
 
 **Team:** DormDashers  
